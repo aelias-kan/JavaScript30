@@ -38,29 +38,72 @@
     
     // Array.prototype.filter()
     // 1. Filter the list of inventors for those who were born in the 1500's
+    let InventorsDruing15 = inventors.filter(inventor => (inventor.year >=1500 && inventor.year<1600))
+    console.log(InventorsDruing15);
 
     // Array.prototype.map()
     // 2. Give us an array of the inventors first and last names
+    let inventorFullNames =  inventors.map((inventor)=>
+    {
+      return fullName = `${inventor.first} ${inventor.last}`
+    })
+    console.log(inventorFullNames);
 
     // Array.prototype.sort()
     // 3. Sort the inventors by birthdate, oldest to youngest
+    console.log(inventors.sort((a,b)=> a.year - b.year));
 
     // Array.prototype.reduce()
     // 4. How many years did all the inventors live all together?
-
+    let combinedAge= inventors.reduce((total,value)=>
+    {
+      return total+value.passed-value.year;
+    },0);
+    console.log(combinedAge); 
+    
     // 5. Sort the inventors by years lived
+    let yearsLived = inventors.sort((a,b)=>{
+    const lastInventor = a.passed - a.year;
+    const nextInventor = b.passed - b.year;
+    return lastInventor > nextInventor ? -1 : 1; 
+    });
+    console.log(yearsLived);
+
 
     // 6. create a list of Boulevards in Paris that contain 'de' anywhere in the name
     // https://en.wikipedia.org/wiki/Category:Boulevards_in_Paris
 
 
+
     // 7. sort Exercise
     // Sort the people alphabetically by last name
+    console.log(people.sort((LastName,NextName)=>
+    {
+        let [aLastName , aFirstNAme] = LastName.split(',');
+        let [bLastName , bFirstNAme] = NextName.split(',');
+        if (aLastName>bLastName)
+        {
+          return 1;
+        }
+        else
+        {
+          return -1;
+        }
+        
+    }));
 
     // 8. Reduce Exercise
     // Sum up the instances of each of these
     const data = ['car', 'car', 'truck', 'truck', 'bike', 'walk', 'car', 'van', 'bike', 'walk', 'car', 'van', 'car', 'truck' ];
-
+      const vehicleCounts =data.reduce((a,b)=>{
+        if (!a[b])
+      {
+        a[b]=0;
+      }
+      a[b]++
+      return a;
+      },{});
+      console.log(vehicleCounts);
   </script>
 </body>
 </html>
